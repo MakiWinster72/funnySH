@@ -5,10 +5,8 @@ min=$(date +%M)
 hour=${hour#0}
 min=${min#0}
 
-# 下一个小时
 next_hour=$(((hour + 1) % 24))
 
-# 小时中文
 hour_to_cn() {
   case $1 in
   0) echo "零点" ;;
@@ -30,7 +28,14 @@ hour_to_cn() {
 hour_cn=$(hour_to_cn $hour)
 next_cn=$(hour_to_cn $next_hour)
 
-# 刻钟/15/30/45 分
+# ==== 自定义时间 ====
+# if [ $hour -eq 13 ] && [ $min -eq 20 ]; then
+#   fuzzy="该上课了"
+# elif [ $hour -ge 1 ] && [ $hour -le 3 ]; then
+#   fuzzy="为什么还不睡觉？"
+# else
+
+# ==== 0/15/30/45 ====
 if [ $min -eq 0 ]; then
   fuzzy="${hour_cn}"
 elif [ $min -eq 15 ]; then
@@ -38,9 +43,9 @@ elif [ $min -eq 15 ]; then
 elif [ $min -eq 30 ]; then
   fuzzy="${hour_cn}半"
 elif [ $min -eq 45 ]; then
-  fuzzy="还有十五分钟就到${next_cn}了"
+  fuzzy="${hour_cn}三刻"
 
-# 其他时间
+# ==== FuzzyTime ====
 elif [ $min -lt 5 ]; then
   fuzzy="${hour_cn}刚过"
 elif [ $min -lt 10 ]; then
@@ -48,7 +53,7 @@ elif [ $min -lt 10 ]; then
 elif [ $min -lt 20 ]; then
   fuzzy="${hour_cn}十几分"
 elif [ $min -lt 25 ]; then
-  fuzzy="马上到${hour_cn}半了"
+  fuzzy="快到${hour_cn}半"
 elif [ $min -lt 35 ]; then
   fuzzy="${hour_cn}半多点"
 elif [ $min -lt 45 ]; then
