@@ -51,11 +51,11 @@ elif [ $min -lt 5 ]; then
 elif [ $min -lt 10 ]; then
   fuzzy="${hour_cn}过了有几分钟了"
 elif [ $min -lt 20 ]; then
-  fuzzy="${hour_cn}十几分"
+  fuzzy="现在大约是${hour_cn}十几分"
 elif [ $min -lt 25 ]; then
-  fuzzy="快到${hour_cn}半"
+  fuzzy="很快到${hour_cn}半了"
 elif [ $min -lt 35 ]; then
-  fuzzy="${hour_cn}半多点"
+  fuzzy="现在是${hour_cn}半多点"
 elif [ $min -lt 45 ]; then
   fuzzy="${hour_cn}四十几分"
 elif [ $min -lt 53 ]; then
@@ -63,7 +63,38 @@ elif [ $min -lt 53 ]; then
 elif [ $min -lt 57 ]; then
   fuzzy="还有几分钟就到${next_cn}了"
 else
-  fuzzy="马上就到${next_cn}"
+  fuzzy="马上到${next_cn}"
+fi
+
+# ==== 0/15/30/45 ====
+if [ $min -eq 0 ]; then
+  fuzzy="${hour_cn}"
+elif [ $min -eq 15 ]; then
+  fuzzy="${hour_cn}一刻"
+elif [ $min -eq 30 ]; then
+  fuzzy="${hour_cn}半"
+elif [ $min -eq 45 ]; then
+  fuzzy="${hour_cn}三刻"
+
+# ==== FuzzyTime ====
+elif [ $min -lt 5 ]; then
+  fuzzy="${hour_cn}刚过"
+elif [ $min -lt 10 ]; then
+  fuzzy="${hour_cn}过了有几分钟了"
+elif [ $min -lt 20 ]; then
+  fuzzy="现在大约是${hour_cn}十几分"
+elif [ $min -lt 25 ]; then
+  fuzzy="很快到${hour_cn}半了"
+elif [ $min -lt 35 ]; then
+  fuzzy="现在是${hour_cn}半多点"
+elif [ $min -lt 45 ]; then
+  fuzzy="${hour_cn}四十几分"
+elif [ $min -lt 53 ]; then
+  fuzzy="${hour_cn}五十分左右"
+elif [ $min -lt 57 ]; then
+  fuzzy="还有几分钟就到${next_cn}了"
+else
+  fuzzy="马上到${next_cn}"
 fi
 
 echo "$fuzzy"
